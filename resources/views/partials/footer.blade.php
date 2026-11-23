@@ -1,0 +1,1 @@
+<footer>Training Institute Management System</footer>
