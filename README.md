@@ -1,58 +1,39 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Workshop 4 · Training Institute
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+This branch extends the Workshop 2 Laravel app with staff accounts and course ownership. Staff can create and manage their own courses. Administrators can manage every course. All signed-in users share the student directory.
 
-## About Laravel
+## Run locally
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Use PHP 8.3 or later, Composer 2 and the PDO SQLite extension. This branch was tested on PHP 8.4 with SQLite. The Blade views use the stylesheet in `public/css`.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+From the project directory, use a new SQLite database for Workshop 4. Run these commands in PowerShell on first setup.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```powershell
+composer install
+Copy-Item .env.example .env
+php artisan key:generate
+if (!(Test-Path database/database.sqlite)) { New-Item -ItemType File database/database.sqlite }
+php artisan migrate --seed
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Open [the staff portal](http://127.0.0.1:8000). Choose **Register** to create a staff account. The example environment seeds the local administrator as `admin@example.com` with password `Admin@123`. Set `WORKSHOP_ADMIN_EMAIL` and `WORKSHOP_ADMIN_PASSWORD` in your local `.env` before the first seed to choose different credentials. Running the seeder again preserves the existing administrator's password.
 
-## Contributing
+If your Workshop 2 database already contains courses, keep that database and point `DB_DATABASE` in the Workshop 4 `.env` at a new SQLite file. The ownership migration requires an empty courses table because those older records have no recorded owner.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Verify the workshop
 
-## Code of Conduct
+```powershell
+php artisan test
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+The suite uses an in-memory SQLite database. The first 12 methods in `tests/Feature/Workshop4Test.php` follow the handout's test cases in order. The remaining feature tests check shared students, owner operations, navigation and repeatable admin seeding. The [Word test report](docs/Workshop4-Test-Report.docx) includes the results for each required case.
 
-## Security Vulnerabilities
+## Where to find the changes
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- `routes/web.php` groups the registration and login routes for guests and the resource routes and POST logout for authenticated users.
+- `app/Http/Controllers/AuthController.php` handles registration, sign-in and sign-out.
+- `app/Providers/AppServiceProvider.php` defines the `manage-course` Gate. `CourseController` uses it for individual courses and scopes the course list to the signed-in user's role.
+- `database/migrations` and `database/seeders/AdminSeeder.php` add the role and required owner, and provision the administrator.
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+The starting code is on this repository's [Workshop 2 branch](https://github.com/Forreal09-max/6CS056-Workshop/tree/Workshop2).
