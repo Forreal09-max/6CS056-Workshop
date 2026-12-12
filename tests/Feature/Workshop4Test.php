@@ -246,7 +246,7 @@ class Workshop4Test extends TestCase
             $colleague = User::factory()->create(['role' => $role]);
             $this->actingAs($creator)->post(route('students.store'), $data)->assertSessionHasNoErrors()->assertRedirect();
             $student = Student::where('email', $data['email'])->sole();
-            $this->actingAs($colleague)->get(route('students.index'))->assertOk()->assertSeeText($data['name']);
+            $this->actingAs($colleague)->getJson(route('students.data'))->assertOk()->assertJsonPath('students.0.name', $data['name']);
             $this->get(route('students.show', $student))->assertOk()->assertSeeText($data['name']);
             $this->get(route('students.edit', $student))->assertOk();
             $this->put(route('students.update', $student), [...$data, 'name' => 'Mina R. Shah'])

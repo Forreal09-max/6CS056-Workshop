@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Student;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -10,8 +11,42 @@ class StudentController extends Controller
 {
     public function index()
     {
-        return view('student.list', [
-            'students' => Student::all(),
+        return view('student.list');
+    }
+
+    public function data(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'search' => 'nullable|string|max:255',
+            'page' => 'nullable|integer|min:1',
+        ]);
+
+        $search = $validated['search'] ?? '';
+        $pageSize = 10;
+        $query = Student::query()->orderBy('name')->orderBy('id');
+
+        if ($search !== '') {
+            $query->where(fn ($students) => $students
+                ->whereLike('name', "%{$search}%")
+                ->orWhereLike('email', "%{$search}%"));
+        }
+
+        $lastPage = max(1, (int) ceil($query->count() / $pageSize));
+        $page = min((int) ($validated['page'] ?? 1), $lastPage);
+        $students = $query->skip(($page - 1) * $pageSize)->take($pageSize)
+            ->get(['id', 'name', 'email', 'phone']);
+
+        return response()->json([
+            'students' => $students->map(fn (Student $student) => [
+                'id' => $student->id,
+                'name' => $student->name,
+                'email' => $student->email,
+                'phone' => $student->phone,
+                'show_url' => route('students.show', $student),
+                'edit_url' => route('students.edit', $student),
+            ]),
+            'current_page' => $page,
+            'last_page' => $lastPage,
         ]);
     }
 

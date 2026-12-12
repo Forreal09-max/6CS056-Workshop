@@ -8,6 +8,13 @@
 
     <a href="{{ route('courses.create') }}">Create Course</a>
 
+    <p>
+        <label for="course-search">Search courses</label>
+        <input type="search" id="course-search" maxlength="255"
+               data-endpoint="{{ route('courses.search') }}" aria-controls="course-results">
+    </p>
+    <p id="course-status" role="status"></p>
+
     <table>
         <thead>
             <tr>
@@ -21,7 +28,7 @@
             </tr>
         </thead>
 
-        <tbody>
+        <tbody id="course-results" data-show-owner="{{ auth()->user()->isAdmin() ? 1 : 0 }}">
             @forelse ($courses as $course)
                 <tr>
                     <td>{{ $course->name }}</td>
@@ -43,4 +50,8 @@
             @endforelse
         </tbody>
     </table>
+    <template id="course-delete">
+        <x-delete-form action="" />
+    </template>
+    <script type="module" src="{{ asset('js/workshop5.js') }}"></script>
 @endsection

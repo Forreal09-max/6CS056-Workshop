@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
@@ -10,10 +12,40 @@ class CourseController extends Controller
 {
     public function index(Request $request)
     {
-        $user = $request->user();
-        $courses = $user->isAdmin() ? Course::query()->with('user') : $user->courses();
+        return view('course.list', ['courses' => $this->visibleCourses($request)->get()]);
+    }
 
-        return view('course.list', ['courses' => $courses->orderBy('name')->get()]);
+    public function search(Request $request): JsonResponse
+    {
+        $validated = $request->validate(['search' => 'nullable|string|max:255']);
+        $search = $validated['search'] ?? '';
+        $query = $this->visibleCourses($request);
+
+        if ($search !== '') {
+            $query->whereLike('name', "%{$search}%");
+        }
+
+        return response()->json($query->get()->map(fn (Course $course) => [
+            'id' => $course->id,
+            'name' => $course->name,
+            'owner' => $course->relationLoaded('user') ? $course->user?->name : null,
+            'duration' => $course->duration,
+            'fee' => number_format($course->fee, 2),
+            'difficulty' => $course->difficulty,
+            'is_active' => $course->is_active,
+            'show_url' => route('courses.show', $course),
+            'edit_url' => route('courses.edit', $course),
+        ]));
+    }
+
+    private function visibleCourses(Request $request): Builder
+    {
+        $user = $request->user();
+        $query = $user->isAdmin()
+            ? Course::query()->with('user:id,name')
+            : $user->courses()->getQuery();
+
+        return $query->orderBy('name')->orderBy('id');
     }
 
     public function create()
