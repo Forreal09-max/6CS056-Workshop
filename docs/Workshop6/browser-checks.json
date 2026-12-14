@@ -1,0 +1,211 @@
+{
+  "checks": [
+    {
+      "page": "home",
+      "viewport": "mobile",
+      "width": 390,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "courses",
+      "viewport": "mobile",
+      "width": 390,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "course-create",
+      "viewport": "mobile",
+      "width": 390,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "course-edit",
+      "viewport": "mobile",
+      "width": 390,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "course-detail",
+      "viewport": "mobile",
+      "width": 390,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "students",
+      "viewport": "mobile",
+      "width": 390,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "student-create",
+      "viewport": "mobile",
+      "width": 390,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "student-edit",
+      "viewport": "mobile",
+      "width": 390,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "student-detail",
+      "viewport": "mobile",
+      "width": 390,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "home",
+      "viewport": "tablet",
+      "width": 768,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "courses",
+      "viewport": "tablet",
+      "width": 768,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "course-create",
+      "viewport": "tablet",
+      "width": 768,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "course-edit",
+      "viewport": "tablet",
+      "width": 768,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "course-detail",
+      "viewport": "tablet",
+      "width": 768,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "students",
+      "viewport": "tablet",
+      "width": 768,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "student-create",
+      "viewport": "tablet",
+      "width": 768,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "student-edit",
+      "viewport": "tablet",
+      "width": 768,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "student-detail",
+      "viewport": "tablet",
+      "width": 768,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "home",
+      "viewport": "desktop",
+      "width": 1440,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "courses",
+      "viewport": "desktop",
+      "width": 1440,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "course-create",
+      "viewport": "desktop",
+      "width": 1440,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "course-edit",
+      "viewport": "desktop",
+      "width": 1440,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "course-detail",
+      "viewport": "desktop",
+      "width": 1440,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "students",
+      "viewport": "desktop",
+      "width": 1440,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "student-create",
+      "viewport": "desktop",
+      "width": 1440,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "student-edit",
+      "viewport": "desktop",
+      "width": 1440,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "student-detail",
+      "viewport": "desktop",
+      "width": 1440,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "login",
+      "viewport": "mobile",
+      "width": 390,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "register",
+      "viewport": "mobile",
+      "width": 390,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "login",
+      "viewport": "tablet",
+      "width": 768,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "register",
+      "viewport": "tablet",
+      "width": 768,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "login",
+      "viewport": "desktop",
+      "width": 1440,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "register",
+      "viewport": "desktop",
+      "width": 1440,
+      "horizontal_overflow": false
+    }
+  ],
+  "javascript_errors": [],
+  "functional_checks": [
+    "course create/edit",
+    "student create/edit",
+    "course and student invalid submissions",
+    "course live search and empty results",
+    "student pagination and email search",
+    "login and logout"
+  ]
+}

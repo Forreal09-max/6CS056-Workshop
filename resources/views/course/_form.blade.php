@@ -11,14 +11,14 @@
 <x-form-input name="difficulty" label="Difficulty"
               :value="$course->difficulty" required />
 
-<p>
+<div>
     <input type="hidden" name="is_active" value="0">
-    <label>
-        <input type="checkbox" name="is_active" value="1"
+    <label class="flex min-h-11 items-center gap-3 text-sm font-medium text-slate-700">
+        <input class="size-4 accent-blue-600" type="checkbox" name="is_active" value="1"
                @checked(old('is_active', $course->is_active))>
         Active
     </label>
     @error('is_active')
-        <span>{{ $message }}</span>
+        <span class="mt-2 block text-sm text-red-600">{{ $message }}</span>
     @enderror
-</p>
+</div>

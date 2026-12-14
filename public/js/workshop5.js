@@ -56,12 +56,17 @@ function searchableList(input, status, onResults, setBusy = () => {}, initialPag
 
 function buildTableRow(values, record, deleteTemplate) {
     const row = document.createElement('tr');
+    row.className = 'border-b border-slate-100 hover:bg-slate-50';
     for (const value of values) {
-        row.insertCell().textContent = value;
+        const cell = row.insertCell();
+        cell.className = 'px-5 py-3 align-middle';
+        cell.textContent = value;
     }
     const actions = row.insertCell();
+    actions.className = 'whitespace-nowrap px-5 py-3 align-middle';
     for (const [label, url] of [['View', record.show_url], ['Edit', record.edit_url]]) {
         const link = document.createElement('a');
+        link.className = 'inline-flex min-h-11 items-center rounded-md px-2 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50 hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-blue-600';
         link.href = url;
         link.textContent = label;
         actions.append(link, ' ');
@@ -76,6 +81,7 @@ function showRows(body, rows, columns, emptyMessage) {
     body.replaceChildren(...rows);
     if (rows.length === 0) {
         const cell = body.insertRow().insertCell();
+        cell.className = 'px-5 py-6 text-slate-500';
         cell.colSpan = columns;
         cell.textContent = emptyMessage;
     }
